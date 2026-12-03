@@ -37,6 +37,7 @@
     .about{display:grid;grid-template-columns:1fr 1fr;gap:36px;border-top:1px solid var(--line)}
     .about p{color:#becddd;margin:0 0 12px}.contact{border-top:1px solid var(--line);padding-bottom:80px}
     .contact p{color:var(--muted)}footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:.88rem}
+    button{font:inherit;cursor:pointer}.copy-status{min-height:1.5em;color:var(--accent);font-size:.92rem}dialog{border:1px solid #45617a;border-radius:18px;padding:28px;background:#15233a;color:var(--text);width:min(440px,calc(100% - 32px));box-shadow:0 24px 80px #0009}dialog::backdrop{background:#050a16c9}dialog h2{margin:0 0 8px}dialog p{color:var(--muted);margin:0 0 15px}.address{display:block;color:var(--accent);font-weight:650;word-break:break-all}.dialog-close{border:0;background:transparent;color:var(--muted);font-size:1.6rem;cursor:pointer;float:right;line-height:1}
     @media(max-width:700px){.hero{padding:64px 0 40px}.grid,.about{grid-template-columns:1fr}article.feature{grid-column:auto}.navlinks{gap:.7rem}article{min-height:0}section{padding:35px 0}}
   </style>
 </head>
@@ -47,7 +48,7 @@
       <div class="eyebrow">AI Developer · Vibe Coder · AI Automation</div>
       <h1>Превращаю задачи бизнеса <span class="gradient">в работающие цифровые решения.</span></h1>
       <p class="lead">Проектирую и прототипирую веб-инструменты, отчётность и ИИ-сценарии. Соединяю аналитику, постановку задачи, разработку с агентами и проверку результата на реальных данных.</p>
-      <div class="actions"><a class="button" href="#projects">Смотреть проекты</a><a class="button secondary" href="mailto:lipurysheva26@gmail.com">Написать мне</a></div>
+      <div class="actions"><a class="button" href="#projects">Смотреть проекты</a><button class="button secondary" type="button" id="contact-open">Написать мне</button></div>
     </div>
     <section class="wrap" id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">Избранные проекты</h2>
@@ -63,8 +64,35 @@
       </div>
     </section>
     <section class="wrap about" id="about"><div><h2>Как я работаю</h2><p>Начинаю с потребности и данных: описываю требования, сценарии и критерии проверки. Затем собираю прототип, тестирую расчёты и интерфейс, дорабатываю по обратной связи.</p></div><div><h2>На стыке дисциплин</h2><p>Практика в аналитике и автоматизации помогает грамотно поставить задачу. Агентные инструменты ускоряют реализацию; за качество логики, кода и результата отвечаю сама.</p></div></section>
-    <section class="wrap contact" id="contact"><h2>Обсудим задачу</h2><p>Открыта к проектам на стыке разработки, ИИ и бизнес-аналитики.</p><a class="button" href="mailto:lipurysheva26@gmail.com">lipurysheva26@gmail.com</a></section>
+    <section class="wrap contact" id="contact"><h2>Обсудим задачу</h2><p>Открыта к проектам на стыке разработки, ИИ и бизнес-аналитики.</p><div class="actions"><a class="button" href="mailto:lipurysheva26@gmail.com">Открыть почтовое приложение</a><button class="button secondary" type="button" id="contact-copy-bottom">Скопировать email</button></div><p id="contact-bottom-status" class="copy-status" role="status" aria-live="polite"></p></section>
   </main>
   <footer><div class="wrap">© 2026 Лариса Калинина · Портфолио проектов</div></footer>
+  <dialog id="contact-dialog" aria-labelledby="contact-dialog-title"><button class="dialog-close" type="button" id="contact-close" aria-label="Закрыть">×</button><h2 id="contact-dialog-title">Связаться со мной</h2><p>Выберите удобный способ:</p><span class="address">lipurysheva26@gmail.com</span><div class="actions"><a class="button" href="mailto:lipurysheva26@gmail.com">Открыть почту</a><button class="button secondary" type="button" id="contact-copy">Скопировать email</button></div><p id="contact-status" class="copy-status" role="status" aria-live="polite"></p></dialog>
+  <script>
+    const email = 'lipurysheva26@gmail.com';
+    const contactDialog = document.getElementById('contact-dialog');
+    document.getElementById('contact-open').addEventListener('click', () => contactDialog.showModal());
+    document.getElementById('contact-close').addEventListener('click', () => contactDialog.close());
+    contactDialog.addEventListener('click', (event) => { if (event.target === contactDialog) contactDialog.close(); });
+    async function copyEmail(statusId) {
+      const status = document.getElementById(statusId);
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(email);
+        } else {
+          const field = document.createElement('textarea');
+          field.value = email; field.style.position = 'fixed'; field.style.opacity = '0';
+          document.body.appendChild(field); field.select();
+          if (!document.execCommand('copy')) throw new Error('Clipboard unavailable');
+          field.remove();
+        }
+        status.textContent = 'Email скопирован. Вставьте его в письмо в любой почте.';
+      } catch {
+        status.textContent = 'Скопируйте адрес вручную: ' + email;
+      }
+    }
+    document.getElementById('contact-copy').addEventListener('click', () => copyEmail('contact-status'));
+    document.getElementById('contact-copy-bottom').addEventListener('click', () => copyEmail('contact-bottom-status'));
+  </script>
 </body>
 </html>

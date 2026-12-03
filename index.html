@@ -38,6 +38,11 @@
     .about p{color:#becddd;margin:0 0 12px}.contact{border-top:1px solid var(--line);padding-bottom:80px}
     .contact p{color:var(--muted)}footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:.88rem}
     button{font:inherit;cursor:pointer}.copy-status{min-height:1.5em;color:var(--accent);font-size:.92rem}dialog{border:1px solid #45617a;border-radius:18px;padding:28px;background:#15233a;color:var(--text);width:min(440px,calc(100% - 32px));box-shadow:0 24px 80px #0009}dialog::backdrop{background:#050a16c9}dialog h2{margin:0 0 8px}dialog p{color:var(--muted);margin:0 0 15px}.address{display:block;color:var(--accent);font-weight:650;word-break:break-all}.dialog-close{border:0;background:transparent;color:var(--muted);font-size:1.6rem;cursor:pointer;float:right;line-height:1}
+
+    .architecture{width:100%;height:auto;display:block;margin:4px 0 20px;border:1px solid #39536c;border-radius:14px;background:#0d1b2e}
+    .project-detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin:0 0 20px}
+    .project-detail p{margin:0}.project-detail strong{color:var(--text)}
+    @media(max-width:700px){.project-detail{grid-template-columns:1fr}}
     @media(max-width:700px){.hero{padding:64px 0 40px}.grid,.about{grid-template-columns:1fr}article.feature{grid-column:auto}.navlinks{gap:.7rem}article{min-height:0}section{padding:35px 0}}
   </style>
 </head>
@@ -47,13 +52,47 @@
     <div class="wrap hero">
       <div class="eyebrow">AI Developer · Vibe Coder · AI Automation</div>
       <h1>Превращаю задачи бизнеса <span class="gradient">в работающие цифровые решения.</span></h1>
-      <p class="lead">Проектирую и прототипирую веб-инструменты, отчётность и ИИ-сценарии. Соединяю аналитику, постановку задачи, разработку с агентами и проверку результата на реальных данных.</p>
+      <p class="lead">Проектирую и прототипирую цифровые продукты: от постановки бизнес-задачи и системной архитектуры до модели данных, backend, интеграции и проверки результата. Применяю AI-assisted Development и Agentic Coding для автоматизации процессов и создания работающих решений.</p>
       <div class="actions"><a class="button" href="#projects">Смотреть проекты</a><button class="button secondary" type="button" id="contact-open">Написать мне</button></div>
     </div>
     <section class="wrap" id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">Избранные проекты</h2>
       <p class="section-intro">Описание задач, моей роли и применённых технологий. Рабочие данные и внутренние материалы не публикуются.</p>
       <div class="grid">
+        <article class="feature" id="genstroy-analytics">
+          <div class="meta"><span>Новый проект / Backend & Database Engineering</span><span class="status">Разработка и тестирование</span></div>
+          <h3>Genstroy Analytics — Backend & Database Engineering</h3>
+          <p>Информационно-аналитический прототип для структурирования данных и автоматизации финансовой аналитики строительных проектов. Публичное описание и схема показывают только архитектуру; проверки выполнены на тестовых данных.</p>
+          <svg class="architecture" viewBox="0 0 900 240" role="img" aria-labelledby="architecture-title architecture-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="architecture-title">Архитектура Genstroy Analytics</title>
+            <desc id="architecture-desc">В среде Python 3.12.5 ASGI-сервер Uvicorn обслуживает приложение FastAPI. Backend взаимодействует с PostgreSQL, где размещены 10 связанных таблиц и выполняются SQL-запросы аналитики на тестовых данных.</desc>
+            <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M1 1L7 4L1 7" fill="none" stroke="#77e1d3" stroke-width="1.7"/></marker></defs>
+            <rect x="22" y="24" width="510" height="185" rx="18" fill="#132d3d" stroke="#45677b" stroke-width="2"/>
+            <text x="44" y="57" fill="#77e1d3" font-size="18" font-family="system-ui, sans-serif" font-weight="700">Python 3.12.5 · виртуальная среда</text>
+            <rect x="46" y="86" width="182" height="91" rx="12" fill="#1a354a" stroke="#66849a"/>
+            <text x="68" y="121" fill="#f4f7fb" font-size="21" font-family="system-ui, sans-serif" font-weight="700">Uvicorn</text>
+            <text x="68" y="150" fill="#c1d2e1" font-size="15" font-family="system-ui, sans-serif">ASGI-сервер</text>
+            <path d="M239 132H272" stroke="#77e1d3" stroke-width="2.5" marker-end="url(#arrow)"/>
+            <rect x="285" y="86" width="220" height="91" rx="12" fill="#1a354a" stroke="#66849a"/>
+            <text x="307" y="121" fill="#f4f7fb" font-size="21" font-family="system-ui, sans-serif" font-weight="700">FastAPI</text>
+            <text x="307" y="150" fill="#c1d2e1" font-size="15" font-family="system-ui, sans-serif">API · серверная логика</text>
+            <path d="M539 132H584" stroke="#77e1d3" stroke-width="2.5" marker-end="url(#arrow)"/>
+            <path d="M581 143H540" stroke="#a5b4fc" stroke-width="2" marker-end="url(#arrow)"/>
+            <rect x="596" y="52" width="280" height="157" rx="16" fill="#202c49" stroke="#7886ad" stroke-width="2"/>
+            <text x="618" y="88" fill="#f4f7fb" font-size="21" font-family="system-ui, sans-serif" font-weight="700">PostgreSQL</text>
+            <text x="618" y="115" fill="#c1d2e1" font-size="15" font-family="system-ui, sans-serif">10 связанных таблиц</text>
+            <path d="M618 130H850" stroke="#516781"/>
+            <text x="618" y="159" fill="#a5b4fc" font-size="18" font-family="system-ui, sans-serif" font-weight="650">SQL-аналитика</text>
+            <text x="618" y="184" fill="#c1d2e1" font-size="15" font-family="system-ui, sans-serif">тестовые данные и расчёты</text>
+          </svg>
+          <div class="project-detail">
+            <p><strong>Архитектура и данные.</strong> Спроектировала модель из 10 взаимосвязанных таблиц в PostgreSQL, настроила pgAdmin 4 и отдельную роль приложения. Подготовила SQL-запросы для аналитики.</p>
+            <p><strong>Backend и интеграция.</strong> Настроила Python 3.12.5 и виртуальное окружение, разработала серверную часть на FastAPI, запустила её через Uvicorn (ASGI) и связала API с базой данных.</p>
+            <p><strong>Личный вклад.</strong> Выполнила проектирование системы, создание структуры БД, настройку среды, реализацию запросов и серверной логики, загрузку тестовых данных и проверку расчётов.</p>
+            <p><strong>Результат и статус.</strong> Проверены финансовые расчёты на тестовых данных и работа интеграции backend с PostgreSQL. Прототип продолжает разрабатываться и тестироваться.</p>
+          </div>
+          <ul class="tags"><li>PostgreSQL</li><li>pgAdmin 4</li><li>SQL</li><li>Python</li><li>FastAPI</li><li>Uvicorn</li><li>ASGI</li><li>Database Design</li><li>SQL Analytics</li></ul>
+        </article>
         <article class="feature"><div class="meta"><span>01 / ИИ-продукт</span><span class="status">В развитии</span></div><h3>Lari AI — интеллектуальный ассистент</h3><p>Собственный проект. Проектирую архитектуру, настраиваю языковые модели, API, облачную инфраструктуру, домен и защищённый доступ. Реализую сценарии анализа данных, работы с документами и программным кодом.</p><ul class="tags"><li>Yandex Cloud</li><li>YandexGPT</li><li>LLM API</li></ul></article>
         <article><div class="meta"><span>02 / Веб-разработка</span><span class="status">Реализован</span></div><h3>Интерактивная управленческая отчётность</h3><p>Веб-интерфейс с поиском, фильтрацией, раскрывающимися реестрами, автоматическими расчётами и визуализацией показателей. Работа с выгрузками Excel и 1С.</p><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Excel</li></ul></article>
         <article><div class="meta"><span>03 / Автоматизация</span><span class="status">Реализован</span></div><h3>Система приёма и обработки обращений</h3><p>Автоматическое присвоение идентификаторов, ведение реестров, контроль исполнения и аналитическая отчётность. Подготовлена документация для пользователей.</p><ul class="tags"><li>Google Apps Script</li><li>Google Sheets</li><li>Яндекс Формы</li><li>Bitrix24</li></ul></article>

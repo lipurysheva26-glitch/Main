@@ -1,0 +1,233 @@
+.home {
+  background: radial-gradient(
+    ellipse at 50% 34%,
+    #fff 10%,
+    #f6f7ff 62%,
+    #edf0ff
+  );
+  min-height: 100vh;
+}
+.home header {
+  background: none;
+  border: none;
+}
+.home nav {
+  height: 88px;
+  width: min(1240px, 91%);
+}
+.home main {
+  padding: 0 0 28px;
+}
+#sample {
+  color: #3142e7;
+  border-color: #dbe0ff;
+  background: #ffffffb0;
+}
+#upload {
+  text-align: center;
+  animation: enter 0.45s ease-out;
+}
+#ribbon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+  height: max(100vh, 800px);
+  width: 100%;
+  opacity: 0.94;
+}
+#upload h1 {
+  font-size: clamp(42px, 4.55vw, 76px);
+  line-height: 1.04;
+  font-weight: 800;
+  letter-spacing: -0.058em;
+  margin: clamp(12px, 4vh, 64px) auto 18px;
+}
+#upload h1 span {
+  display: block;
+  color: #3949f2;
+  background: linear-gradient(100deg, #145bff 22%, #7243ef 80%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-bottom: 5px;
+}
+.intro {
+  color: #59647e;
+  font-size: clamp(15px, 1.23vw, 19px);
+  line-height: 1.6;
+  margin: 0 auto 30px;
+}
+.panel {
+  width: min(590px, 100%);
+  margin: auto;
+  padding: 17px;
+  border-radius: 26px;
+  background: #ffffffed;
+  box-shadow:
+    0 25px 70px -24px #293eae42,
+    0 3px 8px #2f3c8010;
+  border: 1px solid #fff;
+}
+.switch {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: #f0f2f9;
+}
+.switch button {
+  justify-content: center;
+  flex: 1;
+  background: none;
+  color: #68718b;
+  border: 0;
+  height: 43px;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.switch [aria-pressed="true"] {
+  color: #2e41df;
+  background: white;
+  box-shadow: 0 2px 6px #2130841c;
+}
+#upload #drop,
+#textPane {
+  height: 264px;
+  margin: 15px 0 0;
+}
+#upload #drop {
+  border: 1.5px dashed #b5c3fb;
+  background: linear-gradient(155deg, #fbfcff, #f2f5ff);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  gap: 5px;
+  color: #727e99;
+  font-size: 13px;
+  border-radius: 16px;
+  transition: 0.24s;
+}
+#upload #drop.over,
+#upload #drop:hover {
+  background: #e8edff;
+  border-color: #4356ff;
+}
+#drop .papers {
+  width: 102px;
+  height: 76px;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 6px 6px #4056bc21);
+  transition: 0.3s;
+}
+#drop:hover .papers {
+  transform: translateY(-4px) rotate(4deg);
+}
+#drop b {
+  font-size: 20px;
+  color: #202841;
+}
+.choose,
+#run {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  background: linear-gradient(110deg, #3250fb, #4d3cec);
+  padding: 13px 23px;
+  border-radius: 13px;
+  margin: 15px auto 0;
+  box-shadow: 0 6px 16px #303dec29;
+}
+#drop .choose svg {
+  width: 19px;
+  height: 19px;
+}
+#textPane textarea {
+  height: 195px;
+  resize: none;
+  line-height: 1.7;
+  outline-color: #4255fa;
+}
+#inputError {
+  color: #aa2144;
+  margin: 12px 0 0;
+}
+#inputError:empty {
+  display: none;
+}
+#privacy {
+  font-size: 13px;
+  color: #606b85;
+  margin: 21px auto 0;
+  max-width: 530px;
+}
+#back {
+  margin: 12px auto;
+}
+@media (max-height: 800px) {
+  #upload h1 {
+    font-size: clamp(38px, 6.6vh, 52px);
+    margin: 4px auto 12px;
+  }
+  .home nav {
+    height: 72px;
+  }
+  .intro {
+    margin-bottom: 20px;
+  }
+  #ribbon {
+    height: 100vh;
+  }
+}
+@media (max-width: 600px) {
+  #upload h1 {
+    font-size: clamp(30px, 8.6vw, 45px);
+    margin-top: 30px;
+  }
+  .home nav {
+    height: 70px;
+  }
+  .intro br {
+    display: none;
+  }
+  .intro {
+    max-width: 340px;
+  }
+  .panel {
+    padding: 10px;
+    border-radius: 20px;
+  }
+  .switch button {
+    font-size: 12px;
+    gap: 5px;
+    padding: 6px;
+  }
+  #ribbon {
+    opacity: 0.42;
+    height: 95vh;
+  }
+  #sample {
+    font-size: 12px;
+  }
+  #upload #drop {
+    padding: 8px;
+  }
+  #privacy {
+    font-size: 12px;
+  }
+}
+#ribbon {
+  mask-image: linear-gradient(to bottom, transparent 16%, #0001 35%, #000 55%);
+  height: 100vh;
+}
+@media (max-width: 600px) {
+  #ribbon {
+    mask-image: linear-gradient(to bottom, transparent 30%, #000 52%);
+  }
+}

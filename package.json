@@ -1,0 +1,26 @@
+{
+  "name": "forma",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.js",
+    "dev": "npm run build && node dev.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/manrope": "^5.3.2",
+    "@mlc-ai/web-llm": "^0.2.89",
+    "@vercel/oidc": "^6.0.0",
+    "echarts": "^6.1.0",
+    "esbuild": "^0.28.2",
+    "lucide": "^1.91.0",
+    "papaparse": "^5.7.1",
+    "prettier": "^3.10.2",
+    "read-excel-file": "^9.3.26"
+  }
+}
